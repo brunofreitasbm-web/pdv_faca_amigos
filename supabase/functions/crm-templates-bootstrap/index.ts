@@ -47,7 +47,7 @@ const OFFER_BUTTONS = [{ title: "Quero saber mais", id: "OFERTA_INFO" }, { title
 // Templates substituídos por uma versão nova ou retirados de uso: nunca
 // reativados aqui, mesmo que a Meta os tenha aprovado (as migrations
 // 20261001130000 e 20261001140000 os desativaram).
-const RETIRED = new Set(["fa_lc_aniversario", "fa_lc_upsell_pacote", "fa_lc_cross_atividade", "fa_lc_vip", "fa_lc_winback", "fa_lc_nps_promotor", "fa_renovacao_fim_plano", "fa_nps_pos_visita_v2", "fa_pedido_autorizacao", "fa_visita_boas_vindas", "fa_renovacao_fim_plano_v3"]);
+const RETIRED = new Set(["fa_lc_aniversario", "fa_lc_upsell_pacote", "fa_lc_cross_atividade", "fa_lc_vip", "fa_lc_winback", "fa_lc_nps_promotor", "fa_renovacao_fim_plano", "fa_nps_pos_visita_v2", "fa_pedido_autorizacao", "fa_visita_boas_vindas", "fa_renovacao_fim_plano_v3", "fa_clinica_prioridade_a", "fa_clinica_prioridade_b", "fa_clinica_prioridade_v2_a"]);
 
 const TEMPLATES: TemplateDef[] = [
   // Estes dois já tinham content_sid real de antes desta rodada — entram
@@ -289,6 +289,24 @@ const TEMPLATES: TemplateDef[] = [
     body: "Oi {{1}}! Além dos avisos da visita, quer também receber de vez em quando nossas ofertas e novidades (pacotes, promoções)? Responda SIM para aceitar ou PARAR para não receber mais mensagens.",
     sample: { "1": "Ana" },
   },
+  // Campanha "prioridade na clínica" (migration 20261205140000, crm-clinica-particular-dispatch):
+  // teste A/B. A abre com exclusividade, B com prova social. O botão abre o WhatsApp da
+  // coordenadora de venda consultiva com "(A)"/"(B)" no texto, para medir qual converte.
+  // v2: a Meta recusa botão com link direto do WhatsApp (subCode 2388081). O botão aponta
+  // para institutofacaamigos.com.br/agendar-clinica/{a,b}, que redireciona ao wa.me (vercel.json da landing).
+  // v3_a: a Meta recusa variável no início do texto (subCode 2388299); a v2_a abria com "{{1}},".
+  {
+    purpose: "CLINICA_PARTICULAR", name: "fa_clinica_prioridade_v3_a", category: "MARKETING", variableCount: 2,
+    body: "Oi {{1}}, um aviso só para as famílias do Playground 💛 Vocês agora têm prioridade na agenda da nossa clínica, no Umarizal, e várias famílias daqui já são acompanhadas com a gente. Se você já se perguntou como {{2}} fala, aprende ou faz amigos, garanta sua avaliação inicial: ela já conta como 1ª sessão. Para parar, responda PARAR.",
+    sample: { "1": "Ana", "2": "Miguel" },
+    urlButton: { title: "Garantir prioridade", url: "https://institutofacaamigos.com.br/agendar-clinica/a" },
+  },
+  {
+    purpose: "CLINICA_PARTICULAR", name: "fa_clinica_prioridade_v2_b", category: "MARKETING", variableCount: 2,
+    body: "Oi {{1}}! Várias famílias que brincam no FaçaAmigos já são acompanhadas na nossa clínica 💛 Como {{2}} já é de casa, vocês têm prioridade na agenda. Imagine entender com calma como {{2}} se comunica e faz amigos. O primeiro passo é a avaliação inicial, que já vale como 1ª sessão. Para parar, responda PARAR.",
+    sample: { "1": "Ana", "2": "Miguel" },
+    urlButton: { title: "Garantir prioridade", url: "https://institutofacaamigos.com.br/agendar-clinica/b" },
+  },
 ];
 
 const json = (body: unknown, status = 200) =>
@@ -329,7 +347,15 @@ function isServiceRole(req: Request): boolean {
 }
 
 Deno.serve(async (req) => {
-  if (!isServiceRole(req)) return json({ error: "forbidden" }, 403);
+  // Também aceita a chave administrativa gerada no banco (x-crm-admin-key, migration
+  // 20261205150000), para rodar via SQL com fa_crm_admin_call sem expor a service role.
+  let allowed = isServiceRole(req);
+  if (!allowed && req.headers.get("x-crm-admin-key")) {
+    const probe = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { data } = await probe.rpc("fa_crm_admin_key_ok", { p_key: req.headers.get("x-crm-admin-key") });
+    allowed = data === true;
+  }
+  if (!allowed) return json({ error: "forbidden" }, 403);
 
   const accountSid = Deno.env.get("TWILIO_CRM_ACCOUNT_SID");
   const authToken = Deno.env.get("TWILIO_CRM_AUTH_TOKEN");
