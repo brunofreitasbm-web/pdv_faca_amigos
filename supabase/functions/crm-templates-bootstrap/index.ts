@@ -344,7 +344,15 @@ function isServiceRole(req: Request): boolean {
 }
 
 Deno.serve(async (req) => {
-  if (!isServiceRole(req)) return json({ error: "forbidden" }, 403);
+  // Também aceita a chave administrativa gerada no banco (x-crm-admin-key, migration
+  // 20261205150000), para rodar via SQL com fa_crm_admin_call sem expor a service role.
+  let allowed = isServiceRole(req);
+  if (!allowed && req.headers.get("x-crm-admin-key")) {
+    const probe = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { data } = await probe.rpc("fa_crm_admin_key_ok", { p_key: req.headers.get("x-crm-admin-key") });
+    allowed = data === true;
+  }
+  if (!allowed) return json({ error: "forbidden" }, 403);
 
   const accountSid = Deno.env.get("TWILIO_CRM_ACCOUNT_SID");
   const authToken = Deno.env.get("TWILIO_CRM_AUTH_TOKEN");

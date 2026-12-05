@@ -6,7 +6,7 @@ import { getWhatsAppProvider } from "../_shared/whatsapp/index.ts";
 // avaliação inicial particular no Centro de Terapia Comportamental. O botão do
 // template abre o WhatsApp da coordenadora de venda consultiva.
 //
-// Chamada MANUAL (service role), sem cron por enquanto:
+// Chamada MANUAL (service role ou, pelo SQL, fa_crm_admin_call), sem cron por enquanto:
 //   { "dry_run": true }                 → só conta elegíveis e mostra amostra mascarada
 //   { "max": 50 }                       → lote de teste, alterna variantes A/B
 //   { "max": 150, "variante": "B" }     → lotes seguintes, só com a versão vencedora
@@ -54,28 +54,41 @@ function isServiceRole(req: Request): boolean {
   }
 }
 
-const firstName = (s: string | null | undefined) => (s ?? "").trim().split(/\s+/)[0] || "";
+// O cadastro tem nomes em CAIXA ALTA ("JULIANA"): a mensagem usa "Juliana" (e "Ana-Clara").
+const titleCase = (w: string) =>
+  w.toLocaleLowerCase("pt-BR").replace(/(^|-)(\p{L})/gu, (_m, sep: string, c: string) => sep + c.toLocaleUpperCase("pt-BR"));
+const firstName = (s: string | null | undefined) => titleCase((s ?? "").trim().split(/\s+/)[0] || "");
 const mask = (phone: string) => phone.slice(0, 5) + "*****" + phone.slice(-2);
 
+// Chave administrativa gerada no banco (migration 20261205150000): quem chama via
+// fa_crm_admin_call manda x-crm-admin-key, conferida contra o vault.
+
 Deno.serve(async (req) => {
-  if (!isServiceRole(req)) return json({ error: "forbidden" }, 403);
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  let allowed = isServiceRole(req);
+  const adminKey = req.headers.get("x-crm-admin-key");
+  if (!allowed && adminKey) {
+    const { data } = await admin.rpc("fa_crm_admin_key_ok", { p_key: adminKey });
+    allowed = data === true;
+  }
+  if (!allowed) return json({ error: "forbidden" }, 403);
   const body = await req.json().catch(() => ({}));
   const dryRun = body.dry_run === true;
   const max = Math.min(Math.max(Number(body.max) || DEFAULT_MAX, 1), MAX_CAP);
   const fixed: Variante | null = body.variante === "A" || body.variante === "B" ? body.variante : null;
   const testTo: string | null = typeof body.to === "string" && /^\+\d{12,13}$/.test(body.to) ? body.to : null;
 
-  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-
   if (dryRun) {
-    const { data, error } = await admin.rpc("fa_crm_clinica_particular_candidates", { p_limit: 5000 });
+    // count exato: a resposta do PostgREST vem limitada a 1.000 linhas.
+    const { count, error } = await admin.rpc("fa_crm_clinica_particular_candidates", { p_limit: 100000 }, { count: "exact", head: true });
+    const { data } = await admin.rpc("fa_crm_clinica_particular_candidates", { p_limit: 5 });
     if (error) return json({ error: "falha ao buscar candidatos", detail: error.message }, 500);
     const rows = (data ?? []) as Candidate[];
     return json({
       ok: true,
       dry_run: true,
-      elegiveis_antes_do_teto_45d: rows.length,
-      amostra: rows.slice(0, 5).map((c) => ({ responsavel: firstName(c.guardian_name), crianca: c.child_first_name, fone: mask(c.phone_e164) })),
+      elegiveis_antes_do_teto_45d: count ?? null,
+      amostra: rows.map((c) => ({ responsavel: firstName(c.guardian_name), crianca: firstName(c.child_first_name), fone: mask(c.phone_e164) })),
     });
   }
 
@@ -201,7 +214,7 @@ Deno.serve(async (req) => {
 
     const variables = {
       "1": firstName(cand.guardian_name) || "tudo bem",
-      "2": cand.child_first_name || "seu filho(a)",
+      "2": firstName(cand.child_first_name) || "seu filho(a)",
     };
     const sendRes = await provider.sendTemplate({
       from: channel.whatsapp_e164, to: cand.phone_e164, templateName: t.name, contentSid: t.content_sid,

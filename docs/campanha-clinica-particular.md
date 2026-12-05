@@ -29,7 +29,17 @@ Convida famílias do Playground/Circuito a agendar a avaliação inicial particu
    - agendamentos que chegaram à Alessandra com (A) ou (B).
 7. **Lotes seguintes:** `{"max":150,"variante":"A"}`, ou `"B"` se a B tiver vencido. Uma vez por dia.
 
-Todas as chamadas usam `Authorization: Bearer <service role>`.
+As duas funções aceitam `Authorization: Bearer <service role>` ou, sem expor a service role, uma chamada pelo SQL Editor (migration `20261205150000_fa_crm_admin_call.sql`):
+
+```sql
+select fa_crm_admin_call('crm-clinica-particular-dispatch', '{"dry_run":true}');
+-- devolve o id do pedido; a resposta aparece em segundos:
+select status_code, content from net._http_response where id = <id>;
+```
+
+`fa_crm_admin_call` só chama `crm-clinica-particular-dispatch` e `crm-templates-bootstrap`. A chave usada fica no vault (`crm_admin_key`) e só o dono do banco executa a função.
+
+Estado em 05/12/2026: templates A e B submetidos à Meta (inativos até a aprovação). 1.365 famílias elegíveis antes do teto de 45 dias. Nenhuma mensagem enviada.
 
 ```sql
 select e.variante, count(*) enviados,
