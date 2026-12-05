@@ -157,3 +157,8 @@ verify_jwt = false
 
 [functions.chat-telegram-webhook]
 verify_jwt = false
+
+# Campanha "prioridade na clínica" (migration 20261205140000): chamada manual com
+# service role; a function confere o papel (isServiceRole), por isso verify_jwt = true.
+[functions.crm-clinica-particular-dispatch]
+verify_jwt = true

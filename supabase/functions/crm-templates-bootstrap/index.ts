@@ -289,6 +289,21 @@ const TEMPLATES: TemplateDef[] = [
     body: "Oi {{1}}! Além dos avisos da visita, quer também receber de vez em quando nossas ofertas e novidades (pacotes, promoções)? Responda SIM para aceitar ou PARAR para não receber mais mensagens.",
     sample: { "1": "Ana" },
   },
+  // Campanha "prioridade na clínica" (migration 20261205140000, crm-clinica-particular-dispatch):
+  // teste A/B. A abre com exclusividade, B com prova social. O botão abre o WhatsApp da
+  // coordenadora de venda consultiva com "(A)"/"(B)" no texto, para medir qual converte.
+  {
+    purpose: "CLINICA_PARTICULAR", name: "fa_clinica_prioridade_a", category: "MARKETING", variableCount: 2,
+    body: "{{1}}, um aviso só para as famílias do Playground 💛 Vocês agora têm prioridade na agenda da nossa clínica, no Umarizal, e várias famílias daqui já são acompanhadas com a gente. Se você já se perguntou como {{2}} fala, aprende ou faz amigos, garanta sua avaliação inicial: ela já conta como 1ª sessão. Para parar, responda PARAR.",
+    sample: { "1": "Ana", "2": "Miguel" },
+    urlButton: { title: "Garantir prioridade", url: "https://wa.me/5591982535176?text=Sou%20fam%C3%ADlia%20do%20Playground%20e%20quero%20agendar%20a%20avalia%C3%A7%C3%A3o%20com%20prioridade%20%28A%29" },
+  },
+  {
+    purpose: "CLINICA_PARTICULAR", name: "fa_clinica_prioridade_b", category: "MARKETING", variableCount: 2,
+    body: "Oi {{1}}! Várias famílias que brincam no FaçaAmigos já são acompanhadas na nossa clínica 💛 Como {{2}} já é de casa, vocês têm prioridade na agenda. Imagine entender com calma como {{2}} se comunica e faz amigos. O primeiro passo é a avaliação inicial, que já vale como 1ª sessão. Para parar, responda PARAR.",
+    sample: { "1": "Ana", "2": "Miguel" },
+    urlButton: { title: "Garantir prioridade", url: "https://wa.me/5591982535176?text=Sou%20fam%C3%ADlia%20do%20Playground%20e%20quero%20agendar%20a%20avalia%C3%A7%C3%A3o%20com%20prioridade%20%28B%29" },
+  },
 ];
 
 const json = (body: unknown, status = 200) =>
