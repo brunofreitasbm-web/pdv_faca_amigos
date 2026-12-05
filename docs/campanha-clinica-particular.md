@@ -5,9 +5,9 @@ Convida famílias do Playground/Circuito a agendar a avaliação inicial particu
 - **Público:**
   - Aceite de marketing, sem PARAR, criança de 1 a 12 anos.
   - Cerca de 1.364 famílias em 05/12/2026.
-- **Templates:** `fa_clinica_prioridade_v2_a` (exclusividade) e `fa_clinica_prioridade_v2_b` (prova social).
+- **Templates:** `fa_clinica_prioridade_v3_a` (exclusividade) e `fa_clinica_prioridade_v2_b` (prova social).
   - Categoria MARKETING.
-  - O botão abre o WhatsApp da Alessandra, (91) 98253-5176, com "(A)" ou "(B)" no texto.
+  - O botão abre o WhatsApp da Alessandra, (91) 98253-5176, com "ref A" ou "ref B" no texto.
 - **Regras:**
   - Uma mensagem por família.
   - Teto de marketing de 45 dias.
@@ -18,7 +18,7 @@ Convida famílias do Playground/Circuito a agendar a avaliação inicial particu
 
 1. **Aplicar** a migration `20261205140000_fa_crm_clinica_particular.sql` e publicar a função `crm-clinica-particular-dispatch`.
 2. **Submeter à Meta:** chamar `crm-templates-bootstrap` com
-   `{"names":["fa_clinica_prioridade_v2_a","fa_clinica_prioridade_v2_b"]}`.
+   `{"names":["fa_clinica_prioridade_v3_a","fa_clinica_prioridade_v2_b"]}`.
    Rodar de novo depois de 1 a 2 dias, para ativar o que a Meta aprovou.
 3. **Envio de teste** para o próprio número, que recebe as duas versões:
    `{"to":"+5591XXXXXXXXX"}`.
@@ -26,7 +26,7 @@ Convida famílias do Playground/Circuito a agendar a avaliação inicial particu
 5. **Lote de teste:** `{"max":50}`. Alterna A e B, 25 de cada.
 6. **Medir em 48h:**
    - entregas, falhas e PARAR (consulta abaixo);
-   - agendamentos que chegaram à Alessandra com (A) ou (B).
+   - agendamentos que chegaram à Alessandra com "ref A" ou "ref B".
 7. **Lotes seguintes:** `{"max":150,"variante":"A"}`, ou `"B"` se a B tiver vencido. Uma vez por dia.
 
 As duas funções aceitam `Authorization: Bearer <service role>` ou, sem expor a service role, uma chamada pelo SQL Editor (migration `20261205150000_fa_crm_admin_call.sql`):
@@ -60,6 +60,6 @@ group by 1;
    Não dar diagnóstico nem prometer resultado.
 4. **Valores:** só quando a família perguntar. Enviar a imagem dos planos particulares e lembrar que a avaliação conta como 1ª sessão.
 5. **Agendar:** oferecer dois horários.
-6. **Registrar a origem:** (A), (B), (Cartaz A) ou (Cartaz B).
+6. **Registrar a origem:** "ref A", "ref B", "(Cartaz A)" ou "(Cartaz B)".
 
 **Antes de enviar:** confirmar que já há famílias do Playground em atendimento (é o que diz a prova social) e que a prioridade na agenda existe de verdade.

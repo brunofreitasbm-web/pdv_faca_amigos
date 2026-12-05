@@ -47,7 +47,7 @@ const OFFER_BUTTONS = [{ title: "Quero saber mais", id: "OFERTA_INFO" }, { title
 // Templates substituídos por uma versão nova ou retirados de uso: nunca
 // reativados aqui, mesmo que a Meta os tenha aprovado (as migrations
 // 20261001130000 e 20261001140000 os desativaram).
-const RETIRED = new Set(["fa_lc_aniversario", "fa_lc_upsell_pacote", "fa_lc_cross_atividade", "fa_lc_vip", "fa_lc_winback", "fa_lc_nps_promotor", "fa_renovacao_fim_plano", "fa_nps_pos_visita_v2", "fa_pedido_autorizacao", "fa_visita_boas_vindas", "fa_renovacao_fim_plano_v3", "fa_clinica_prioridade_a", "fa_clinica_prioridade_b"]);
+const RETIRED = new Set(["fa_lc_aniversario", "fa_lc_upsell_pacote", "fa_lc_cross_atividade", "fa_lc_vip", "fa_lc_winback", "fa_lc_nps_promotor", "fa_renovacao_fim_plano", "fa_nps_pos_visita_v2", "fa_pedido_autorizacao", "fa_visita_boas_vindas", "fa_renovacao_fim_plano_v3", "fa_clinica_prioridade_a", "fa_clinica_prioridade_b", "fa_clinica_prioridade_v2_a"]);
 
 const TEMPLATES: TemplateDef[] = [
   // Estes dois já tinham content_sid real de antes desta rodada — entram
@@ -294,9 +294,10 @@ const TEMPLATES: TemplateDef[] = [
   // coordenadora de venda consultiva com "(A)"/"(B)" no texto, para medir qual converte.
   // v2: a Meta recusa botão com link direto do WhatsApp (subCode 2388081). O botão aponta
   // para institutofacaamigos.com.br/agendar-clinica/{a,b}, que redireciona ao wa.me (vercel.json da landing).
+  // v3_a: a Meta recusa variável no início do texto (subCode 2388299); a v2_a abria com "{{1}},".
   {
-    purpose: "CLINICA_PARTICULAR", name: "fa_clinica_prioridade_v2_a", category: "MARKETING", variableCount: 2,
-    body: "{{1}}, um aviso só para as famílias do Playground 💛 Vocês agora têm prioridade na agenda da nossa clínica, no Umarizal, e várias famílias daqui já são acompanhadas com a gente. Se você já se perguntou como {{2}} fala, aprende ou faz amigos, garanta sua avaliação inicial: ela já conta como 1ª sessão. Para parar, responda PARAR.",
+    purpose: "CLINICA_PARTICULAR", name: "fa_clinica_prioridade_v3_a", category: "MARKETING", variableCount: 2,
+    body: "Oi {{1}}, um aviso só para as famílias do Playground 💛 Vocês agora têm prioridade na agenda da nossa clínica, no Umarizal, e várias famílias daqui já são acompanhadas com a gente. Se você já se perguntou como {{2}} fala, aprende ou faz amigos, garanta sua avaliação inicial: ela já conta como 1ª sessão. Para parar, responda PARAR.",
     sample: { "1": "Ana", "2": "Miguel" },
     urlButton: { title: "Garantir prioridade", url: "https://institutofacaamigos.com.br/agendar-clinica/a" },
   },
