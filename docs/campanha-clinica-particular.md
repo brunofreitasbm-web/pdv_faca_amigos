@@ -5,7 +5,7 @@ Convida famílias do Playground/Circuito a agendar a avaliação inicial particu
 - **Público:**
   - Aceite de marketing, sem PARAR, criança de 1 a 12 anos.
   - Cerca de 1.364 famílias em 05/12/2026.
-- **Templates:** `fa_clinica_prioridade_a` (exclusividade) e `fa_clinica_prioridade_b` (prova social).
+- **Templates:** `fa_clinica_prioridade_v2_a` (exclusividade) e `fa_clinica_prioridade_v2_b` (prova social).
   - Categoria MARKETING.
   - O botão abre o WhatsApp da Alessandra, (91) 98253-5176, com "(A)" ou "(B)" no texto.
 - **Regras:**
@@ -18,7 +18,7 @@ Convida famílias do Playground/Circuito a agendar a avaliação inicial particu
 
 1. **Aplicar** a migration `20261205140000_fa_crm_clinica_particular.sql` e publicar a função `crm-clinica-particular-dispatch`.
 2. **Submeter à Meta:** chamar `crm-templates-bootstrap` com
-   `{"names":["fa_clinica_prioridade_a","fa_clinica_prioridade_b"]}`.
+   `{"names":["fa_clinica_prioridade_v2_a","fa_clinica_prioridade_v2_b"]}`.
    Rodar de novo depois de 1 a 2 dias, para ativar o que a Meta aprovou.
 3. **Envio de teste** para o próprio número, que recebe as duas versões:
    `{"to":"+5591XXXXXXXXX"}`.
