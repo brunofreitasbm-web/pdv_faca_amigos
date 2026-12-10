@@ -76,7 +76,7 @@ export function VisitCard({
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: "20px", fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{visit.displayName}</div>
         <div style={{ fontSize: "14px", color: "var(--text-muted)" }}>
-          {visit.ageLabel} · visita {visit.visitNo} de {visit.totalVisits}
+          {visit.ageLabel} · {visit.visitNo}ª visita
         </div>
       </div>
       <span

@@ -45,6 +45,7 @@ import {
   classifyClinicStatus,
   clampClientInstant,
   friendlyErrorMessage,
+  isValidGuardianSignatureDataUrl,
   isValidId,
   parseFreeAuthor,
   resolveUnit,
@@ -440,9 +441,25 @@ Deno.serve(async (req) => {
       const visitId = input.visitId;
       const at = clampClientInstant(input.at, nowMs);
       const idempotencyKey = `${action}:${visitId}`;
+      let guardianSignatureDataUrl: string | undefined;
+      if (action === "arrive" && input.guardianSignatureDataUrl !== undefined && input.guardianSignatureDataUrl !== null && input.guardianSignatureDataUrl !== "") {
+        if (!isValidGuardianSignatureDataUrl(input.guardianSignatureDataUrl)) {
+          return err(req, 400, "bad_request", "Assinatura do responsável inválida.");
+        }
+        guardianSignatureDataUrl = input.guardianSignatureDataUrl;
+      }
       return sendOrQueue(req, admin, caller, {
         path: "visit",
-        body: { posUnitId: caller.unitId, visitId, action, employeeId: caller.employeeId, employeeName: caller.fullName, at, idempotencyKey },
+        body: {
+          posUnitId: caller.unitId,
+          visitId,
+          action,
+          employeeId: caller.employeeId,
+          employeeName: caller.fullName,
+          at,
+          idempotencyKey,
+          ...(guardianSignatureDataUrl ? { guardianSignatureDataUrl } : {}),
+        },
         idempotencyKey,
         kind: action,
         visitId,

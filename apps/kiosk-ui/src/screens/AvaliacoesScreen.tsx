@@ -5,6 +5,7 @@ import { useAuth } from "../auth/AuthContext.js";
 import { useAppState } from "../state/AppState.js";
 import { useToast } from "../state/ToastContext.js";
 import { EvaluationPanel } from "../components/playground/EvaluationPanel.js";
+import { GuardianSignatureModal } from "../components/playground/GuardianSignatureModal.js";
 import { PlaygroundAlertStrip } from "../components/playground/PlaygroundAlertStrip.js";
 import { VisitCard } from "../components/playground/VisitCard.js";
 import { sortVisits } from "../lib/playgroundEval.js";
@@ -24,16 +25,25 @@ export function AvaliacoesScreen() {
   const canEvaluate = can("avaliacao_playground.write");
   const { data, error, loading, refetch } = usePlaygroundEval(unit?.id ?? null);
   const [openVisitId, setOpenVisitId] = useState<string | null>(null);
+  const [signingVisitId, setSigningVisitId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const visits = useMemo(() => sortVisits(data?.visits ?? []), [data]);
   const open = visits.find((v) => v.visitId === openVisitId) ?? null;
+  const signingVisit = visits.find((v) => v.visitId === signingVisitId) ?? null;
 
-  async function presence(visitId: string, action: "arrive" | "leave") {
+  async function presence(visitId: string, action: "arrive" | "leave", guardianSignatureDataUrl?: string) {
     if (!unit) return;
     setBusyId(visitId);
     try {
-      await Api.playgroundEval(action, { unitId: unit.id, visitId, at: new Date().toISOString(), deviceId: (await Api.deviceId()) ?? "navegador" });
+      await Api.playgroundEval(action, {
+        unitId: unit.id,
+        visitId,
+        at: new Date().toISOString(),
+        deviceId: (await Api.deviceId()) ?? "navegador",
+        ...(guardianSignatureDataUrl ? { guardianSignatureDataUrl } : {}),
+      });
+      if (action === "arrive") setSigningVisitId(null);
       await refetch();
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Não foi possível marcar: tente de novo.");
@@ -67,10 +77,22 @@ export function AvaliacoesScreen() {
             canEvaluate={canEvaluate}
             busy={busyId === v.visitId}
             onOpen={() => setOpenVisitId(v.visitId)}
-            onPresence={(a) => void presence(v.visitId, a)}
+            onPresence={(a) => {
+              if (a === "arrive") setSigningVisitId(v.visitId);
+              else void presence(v.visitId, a);
+            }}
           />
         ))}
       </div>
+
+      {signingVisit && (
+        <GuardianSignatureModal
+          visit={signingVisit}
+          busy={busyId === signingVisit.visitId}
+          onCancel={() => setSigningVisitId(null)}
+          onConfirm={(sig) => void presence(signingVisit.visitId, "arrive", sig)}
+        />
+      )}
 
       {open && data && unit && canEvaluate && (
         <EvaluationPanel

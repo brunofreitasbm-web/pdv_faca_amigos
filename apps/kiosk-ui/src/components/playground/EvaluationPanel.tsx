@@ -326,7 +326,7 @@ export function EvaluationPanel({ unitId, visit, domains, series, therapists: re
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: "22px", fontWeight: 800 }}>{visit.displayName}</div>
             <div style={{ fontSize: "13px", color: "var(--text-muted)" }}>
-              {visit.ageLabel} · visita {visit.visitNo} de {visit.totalVisits} · {STATUS_LABEL[visit.status]}
+              {visit.ageLabel} · {visit.visitNo}ª visita · {STATUS_LABEL[visit.status]}
             </div>
           </div>
           <button
