@@ -156,18 +156,17 @@ export function OwnerAcompanhamentoTab() {
           alignItems: "center",
           justifyContent: "space-between",
           gap: "16px",
-          background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
+          background: "var(--color-dark)",
           color: "#ffffff",
           padding: "20px 24px",
           borderRadius: "16px",
-          boxShadow: "0 8px 24px rgba(15, 23, 42, 0.15)",
         }}
       >
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "4px" }}>
             <span
               style={{
-                background: "linear-gradient(135deg, var(--color-success) 0%, var(--color-success-text) 100%)",
+                background: "var(--color-success-text)",
                 color: "#ffffff",
                 fontSize: "11px",
                 fontWeight: "bold",
@@ -235,7 +234,7 @@ export function OwnerAcompanhamentoTab() {
                   style={{
                     width: `${goalPercent}%`,
                     height: "100%",
-                    background: "linear-gradient(90deg, var(--color-teal-text) 0%, var(--color-success) 100%)",
+                    background: "var(--color-teal-text)",
                   }}
                 />
               </div>

@@ -502,12 +502,11 @@ export function BonusProgramSection({ units, registerSave }: { units: Unit[]; re
                 style={{
                   padding: "20px",
                   borderRadius: "14px",
-                  background: "linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)",
+                  background: "var(--color-dark)",
                   color: "#ffffff",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
-                  boxShadow: "0 8px 20px rgba(49, 46, 129, 0.25)",
                   position: "relative",
                   overflow: "hidden",
                 }}

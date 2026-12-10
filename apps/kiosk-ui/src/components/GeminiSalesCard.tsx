@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Button, Badge } from "@facaamigos/ui";
 import { OPERATOR_SALES_SUGGESTIONS_ENABLED, type CheckinOffer, type CheckoutOffer } from "../lib/geminiAgent.js";
 import { money } from "../format.js";
-import { Emoji3D } from "./Emoji3D.js";
 
 interface GeminiCheckinSalesCardProps {
   type: "CHECKIN";
@@ -34,14 +33,13 @@ export function GeminiSalesCard(props: GeminiSalesCardProps) {
     <section
       aria-label="Sugestões do Agente IA Gemini"
       style={{
-        background: "linear-gradient(135deg, rgba(147, 51, 234, 0.07) 0%, rgba(59, 130, 246, 0.07) 100%)",
-        border: "2px solid rgba(147, 51, 234, 0.3)",
-        borderRadius: "18px",
+        background: "var(--surface-card)",
+        border: "1px solid var(--border-subtle)",
+        borderRadius: "var(--radius-md)",
         padding: "16px 20px",
         display: "flex",
         flexDirection: "column",
         gap: "12px",
-        boxShadow: "0 4px 12px rgba(147, 51, 234, 0.05)",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", flexWrap: "wrap" }}>
@@ -49,7 +47,7 @@ export function GeminiSalesCard(props: GeminiSalesCardProps) {
           <Badge
             variant="vip"
             style={{
-              background: "linear-gradient(135deg, #7c3aed 0%, #2563eb 100%)",
+              background: "var(--color-dark)",
               color: "#ffffff",
               fontWeight: "bold",
               fontSize: "12px",
@@ -57,7 +55,7 @@ export function GeminiSalesCard(props: GeminiSalesCardProps) {
               borderRadius: "9999px",
             }}
           >
-            ✦ ZOEIA
+            ZoeIA
           </Badge>
           <strong style={{ fontSize: "15px", color: "var(--text-primary)" }}>
             {type === "CHECKIN" ? "Indicação da ZoeIA para o Balcão" : "Sugestão da ZoeIA para Fidelizar no Check-out"}
@@ -132,12 +130,12 @@ export function GeminiSalesCard(props: GeminiSalesCardProps) {
                 </div>
 
                 <p style={{ margin: "0 0 4px 0", fontSize: "13px", color: "var(--text-primary)", fontWeight: "500", lineHeight: 1.4 }}>
-                  <Emoji3D e="🗣️" /> <strong>Fale para o responsável:</strong> "{offer.description}"
+                  <strong>Fale para o responsável:</strong> "{offer.description}"
                 </p>
 
                 {offer.reason && (
                   <span style={{ fontSize: "11px", color: "#6b7280", fontStyle: "italic", display: "block", marginTop: "2px" }}>
-                    <Emoji3D e="💡" /> <strong>Vantagem ZoeIA:</strong> {offer.reason}
+                    <strong>Vantagem ZoeIA:</strong> {offer.reason}
                   </span>
                 )}
               </div>
@@ -152,38 +150,12 @@ export function GeminiSalesCard(props: GeminiSalesCardProps) {
                     props.onApplyOffer(offer as CheckoutOffer);
                   }
                 }}
-                style={{
-                  background: "linear-gradient(135deg, #7c3aed 0%, #2563eb 100%)",
-                  border: "none",
-                  borderRadius: "9999px",
-                  fontWeight: "bold",
-                  padding: "8px 16px",
-                  whiteSpace: "nowrap",
-                }}
+                style={{ whiteSpace: "nowrap" }}
               >
-                ✦ Aplicar em 1 Clique
+                Aplicar
               </Button>
             </div>
           ))}
-
-          {/* Mensagem subliminar motivacional para o Operador Bater Meta */}
-          <div
-            style={{
-              background: "linear-gradient(135deg, #fef3c7 0%, #fef08a 100%)",
-              border: "1px solid #fde047",
-              borderRadius: "10px",
-              padding: "8px 12px",
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-              marginTop: "4px",
-            }}
-          >
-            <span style={{ fontSize: "14px" }}><Emoji3D e="🎯" /></span>
-            <span style={{ fontSize: "12px", color: "#854d0e", fontWeight: "600" }}>
-              <strong>Incentivo do Turno:</strong> Cada oferta aplicada agora eleva seu ticket médio e coloca a equipe mais perto da bonificação diária da unidade!
-            </span>
-          </div>
         </div>
       )}
     </section>

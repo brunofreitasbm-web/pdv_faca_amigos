@@ -265,9 +265,9 @@ export function GeminiGerencialCopilot({ metricsSummary }: GeminiGerencialCopilo
                   style={{
                     padding: "6px 14px",
                     borderRadius: "9999px",
-                    border: isSelected ? "2px solid #7c3aed" : "1px solid var(--border-subtle, #cbd5e1)",
-                    background: isSelected ? "linear-gradient(135deg, rgba(124, 58, 237, 0.12) 0%, rgba(37, 99, 235, 0.12) 100%)" : "var(--surface-card, #ffffff)",
-                    color: isSelected ? "#6d28d9" : "var(--text-primary)",
+                    border: isSelected ? "2px solid var(--color-dark)" : "1px solid var(--border-subtle)",
+                    background: isSelected ? "var(--surface-sunken)" : "var(--surface-card)",
+                    color: "var(--text-primary)",
                     fontWeight: isSelected ? "bold" : "500",
                     fontSize: "13px",
                     cursor: "pointer",
@@ -372,14 +372,13 @@ export function GeminiGerencialCopilot({ metricsSummary }: GeminiGerencialCopilo
       {/* Banner de Cabeçalho Gerencial */}
       <section
         style={{
-          background: "linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)",
+          background: "var(--color-dark)",
           color: "#ffffff",
-          borderRadius: "18px",
+          borderRadius: "var(--radius-md)",
           padding: "24px",
           display: "flex",
           flexDirection: "column",
           gap: "12px",
-          boxShadow: "0 10px 25px -5px rgba(30, 27, 75, 0.4)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px" }}>
@@ -389,13 +388,12 @@ export function GeminiGerencialCopilot({ metricsSummary }: GeminiGerencialCopilo
                 width: "48px",
                 height: "48px",
                 borderRadius: "14px",
-                background: "linear-gradient(135deg, #a855f7 0%, #ec4899 100%)",
+                background: "var(--color-primary)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: "24px",
                 fontWeight: "bold",
-                boxShadow: "0 4px 12px rgba(168, 85, 247, 0.4)",
               }}
             >
               ✦

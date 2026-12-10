@@ -177,9 +177,9 @@ export function EditRegistrationModal({ open, onClose, onSaved, initialData }: E
             style={{
               padding: "10px 14px",
               borderRadius: "8px",
-              background: "linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%)",
-              border: "1px solid #ffb74d",
-              color: "#e65100",
+              background: "var(--status-amarelo-soft)",
+              border: "1px solid var(--status-amarelo-bg)",
+              color: "var(--status-amarelo-text)",
               fontSize: "13px",
               fontWeight: 600,
               display: "flex",

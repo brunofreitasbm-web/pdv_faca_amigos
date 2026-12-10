@@ -462,7 +462,7 @@ export function MetasTab() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
       {/* HEADER SECTION */}
-      <Card style={{ padding: "20px", background: "linear-gradient(135deg, var(--surface-card) 0%, rgba(59, 130, 246, 0.05) 100%)", borderRadius: "12px" }}>
+      <Card style={{ padding: "20px", borderRadius: "12px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px" }}>
           <div>
             <h2 style={{ margin: 0, fontSize: "20px", display: "flex", alignItems: "center", gap: "8px" }}>

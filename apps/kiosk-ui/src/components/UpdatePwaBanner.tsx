@@ -86,10 +86,9 @@ export function UpdatePwaBanner() {
         gap: 12,
         padding: "12px 16px",
         borderRadius: 14,
-        background: "linear-gradient(135deg, #1C1917 0%, #292524 100%)",
+        background: "var(--color-dark)",
         color: "#FFFFFF",
-        boxShadow: "0 10px 30px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(240, 25, 107, 0.3)",
-        backdropFilter: "blur(8px)",
+        boxShadow: "var(--shadow-md)",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>

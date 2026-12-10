@@ -93,10 +93,10 @@ export function OwnerFloatingDashboard() {
           zIndex: 999,
           padding: "10px 16px",
           borderRadius: "9999px",
-          background: "linear-gradient(135deg, #0F172A 0%, #1E293B 100%)",
+          background: "var(--color-dark)",
           color: "#2ECFB5",
           border: "1px solid rgba(46, 207, 181, 0.4)",
-          boxShadow: "0 8px 30px rgba(0, 0, 0, 0.4)",
+          boxShadow: "var(--shadow-md)",
           fontWeight: 700,
           fontSize: "13px",
           cursor: "pointer",
@@ -105,7 +105,7 @@ export function OwnerFloatingDashboard() {
           gap: "8px",
         }}
       >
-        <span><Emoji3D e="👑" /> {money(totalRevenueCents)}</span>
+        <span>{money(totalRevenueCents)}</span>
         <span style={{ color: "#CBD5E1", fontWeight: 500 }}>· {totalSessionsCount} sessões</span>
       </button>
     );
@@ -121,10 +121,10 @@ export function OwnerFloatingDashboard() {
         zIndex: 999,
         width: "300px",
         maxWidth: "calc(100vw - 32px)",
-        background: "#0F172A",
+        background: "var(--color-dark)",
         border: "1px solid rgba(255, 255, 255, 0.12)",
         borderRadius: "16px",
-        boxShadow: "0 20px 50px rgba(0, 0, 0, 0.6)",
+        boxShadow: "var(--shadow-lg)",
         color: "#F8FAFC",
         overflow: "hidden",
       }}
@@ -137,11 +137,10 @@ export function OwnerFloatingDashboard() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          background: "linear-gradient(180deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.6) 100%)",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <span style={{ fontSize: "13px", fontWeight: 800, color: "#FFFFFF" }}><Emoji3D e="👑" /> Hoje</span>
+          <span style={{ fontSize: "13px", fontWeight: 800, color: "#FFFFFF" }}>Hoje</span>
           <span style={{ fontSize: "11px", color: "#94A3B8" }}>
             {loading ? "Atualizando…" : lastUpdated ? `Atualizado às ${lastUpdated}` : ""}
           </span>

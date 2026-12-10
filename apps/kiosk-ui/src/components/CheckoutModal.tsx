@@ -9,7 +9,6 @@ import { CashPaymentPad } from "./CashPaymentPad.js";
 import type { ReceiptPrintPayload } from "@facaamigos/domain";
 import { openTapCharge, savePendingTap } from "../lib/infinitepayTap.js";
 import { IfCan } from "../auth/RequireCapability.js";
-import { Emoji3D, renderEmoji } from "./Emoji3D.js";
 
 const METHODS = ["DINHEIRO", "PIX", "CREDITO", "DEBITO"] as const;
 type PaymentMethod = (typeof METHODS)[number];
@@ -366,17 +365,17 @@ export function CheckoutModal({
                 disabled={nfseState === "enfileirando" || nfseState === "aguardando"}
                 title="Emitir a Nota Fiscal de Serviço deste atendimento (só se o Responsável fizer questão) — depois você envia pelo WhatsApp"
               >
-                <Emoji3D e="🧾" /> Emitir Nota Fiscal Serviço
+                Emitir Nota Fiscal Serviço
               </Button>
             )}
             {nfseState === "aguardando" && (
-              <p style={{ color: "var(--color-text-muted, #6b7280)", fontSize: "13px", margin: 0 }}>
+              <p style={{ color: "var(--text-muted)", fontSize: "13px", margin: 0 }}>
                 Emitindo a nota… assim que ficar pronta aparece aqui o botão para enviar pelo WhatsApp.
               </p>
             )}
             {nfseState === "autorizada" && nfseDoc && (
               <>
-                <p style={{ color: "var(--color-success-text, #15803d)", fontSize: "13px", margin: 0 }}>
+                <p style={{ color: "var(--color-success-text)", fontSize: "13px", margin: 0 }}>
                   NFS-e nº {nfseDoc.nfse_numero ?? nfseDoc.numero ?? "—"} emitida.
                 </p>
                 <Button
@@ -384,10 +383,10 @@ export function CheckoutModal({
                   onClick={sendNfseWhatsApp}
                   title="Abre o WhatsApp do Responsável com o comprovante da NFS-e já redigido"
                 >
-                  {nfseSent ? renderEmoji("📱 Reenviar NFS-e por WhatsApp") : renderEmoji("📱 Enviar NFS-e por WhatsApp")}
+                  {nfseSent ? "Reenviar NFS-e por WhatsApp" : "Enviar NFS-e por WhatsApp"}
                 </Button>
                 {nfseSent && (
-                  <p style={{ color: "var(--color-text-muted, #6b7280)", fontSize: "13px", margin: 0 }}>
+                  <p style={{ color: "var(--text-muted)", fontSize: "13px", margin: 0 }}>
                     Enviada ao Responsável pelo WhatsApp.
                   </p>
                 )}
@@ -429,12 +428,12 @@ export function CheckoutModal({
         <hr />
         <div style={{ display: "flex", justifyContent: "space-between", fontWeight: "bold", fontSize: "20px" }}>
           <span>Total</span>
-          <span style={{ color: totalCents === 0 ? "var(--color-teal-hover, #007A3E)" : undefined }}>{money(totalCents)}</span>
+          <span style={{ color: totalCents === 0 ? "var(--color-success-text)" : undefined }}>{money(totalCents)}</span>
         </div>
 
         {totalCents === 0 ? (
-          <div style={{ margin: "14px 0", padding: "12px 14px", borderRadius: "12px", background: "rgba(26, 63, 53, 0.08)", border: "1px solid rgba(26, 63, 53, 0.2)", color: "#1A3F35", fontSize: "14px", fontWeight: 600 }}>
-            <Emoji3D e="🎟️" /> Atendimento 100% coberto pelo saldo de pacote / cortesia.
+          <div style={{ margin: "14px 0", padding: "12px 14px", borderRadius: "12px", background: "var(--surface-sunken)", color: "var(--text-primary)", fontSize: "14px", fontWeight: 600 }}>
+            Atendimento 100% coberto pelo saldo de pacote / cortesia.
           </div>
         ) : (
           <>
@@ -455,7 +454,7 @@ export function CheckoutModal({
 
             {!isSplit ? (
               <Button variant="ghost" size="sm" onClick={startSplit} style={{ marginBottom: "12px" }} title="Cobrar parte em uma forma e o restante em outra">
-                <Emoji3D e="➗" /> Dividir em 2 formas de pagamento
+                Dividir em 2 formas de pagamento
               </Button>
             ) : null}
           </>
@@ -492,14 +491,14 @@ export function CheckoutModal({
         )}
 
         {hasOpenShift === false && (
-          <div style={{ background: "#FEF3C7", color: "#92400E", padding: "12px 16px", borderRadius: "8px", border: "1px solid #F59E0B", marginBottom: "12px", fontSize: "14px" }}>
-            ⚠️ <strong>Caixa fechado:</strong> não há turno aberto nesta unidade. Abra o turno na tela <strong>Caixa</strong> para poder fechar este atendimento.
+          <div style={{ background: "var(--status-amarelo-soft)", color: "var(--status-amarelo-text)", padding: "12px 16px", borderRadius: "8px", border: "1px solid var(--status-amarelo-bg)", marginBottom: "12px", fontSize: "14px" }}>
+            <strong>Caixa fechado:</strong> não há turno aberto nesta unidade. Abra o turno na tela <strong>Caixa</strong> para poder fechar este atendimento.
           </div>
         )}
 
         {hasPausedSession && (
-          <div style={{ background: "#FEF3C7", color: "#92400E", padding: "12px 16px", borderRadius: "8px", border: "1px solid #F59E0B", marginBottom: "12px", fontSize: "14px" }}>
-            <Emoji3D e="⏸️" /> <strong>Sessão pausada:</strong> Uma das crianças está com o tempo pausado. Clique em <strong>Retomar</strong> no card no Painel antes de fechar.
+          <div style={{ background: "var(--status-amarelo-soft)", color: "var(--status-amarelo-text)", padding: "12px 16px", borderRadius: "8px", border: "1px solid var(--status-amarelo-bg)", marginBottom: "12px", fontSize: "14px" }}>
+            <strong>Sessão pausada:</strong> Uma das crianças está com o tempo pausado. Clique em <strong>Retomar</strong> no card no Painel antes de fechar.
           </div>
         )}
 
@@ -526,7 +525,7 @@ export function CheckoutModal({
                 disabled={busy || hasOpenShift === false || hasPausedSession}
                 title="Cobrar por aproximação usando o celular/tablet como maquininha (InfiniteTap)"
               >
-                <Emoji3D e="📲" /> Cobrar com InfiniteTap
+                Cobrar com InfiniteTap
               </Button>
             )}
             <Button

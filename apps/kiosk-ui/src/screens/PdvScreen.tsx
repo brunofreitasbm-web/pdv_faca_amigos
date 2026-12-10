@@ -7,7 +7,6 @@ import { money } from "../format.js";
 import { CashPaymentPad } from "../components/CashPaymentPad.js";
 import { openTapCharge, savePendingTap } from "../lib/infinitepayTap.js";
 import { NfceModal } from "../components/NfceModal.js";
-import { Emoji3D } from "../components/Emoji3D.js";
 
 interface CartLine {
   product: Product;
@@ -193,8 +192,8 @@ export function PdvScreen() {
         </div>
 
         {hasOpenShift === false && (
-          <div style={{ background: "#FEF3C7", color: "#92400E", padding: "12px 16px", borderRadius: "8px", border: "1px solid #F59E0B", marginBottom: "16px", fontSize: "14px" }}>
-            ⚠️ <strong>Caixa fechado:</strong> Não há turno de caixa aberto nesta unidade. Abra o turno na tela de <strong>Caixa</strong> para realizar vendas no PDV.
+          <div style={{ background: "var(--status-amarelo-soft)", color: "var(--status-amarelo-text)", padding: "12px 16px", borderRadius: "8px", border: "1px solid var(--status-amarelo-bg)", marginBottom: "16px", fontSize: "14px" }}>
+            <strong>Caixa fechado:</strong> Não há turno de caixa aberto nesta unidade. Abra o turno na tela de <strong>Caixa</strong> para realizar vendas no PDV.
           </div>
         )}
 
@@ -204,7 +203,7 @@ export function PdvScreen() {
             <p style={{ color: "var(--color-teal-text)", margin: 0 }}>{success}</p>
             {lastSaleDoc && (
               <Button variant="secondary" size="sm" onClick={() => setShowNfceModal(true)}>
-                <Emoji3D e="📄" /> Ver / Imprimir Cupom NFC-e
+                Ver / Imprimir Cupom NFC-e
               </Button>
             )}
           </div>
@@ -222,7 +221,7 @@ export function PdvScreen() {
                 onClick={handleTapCharge}
                 title="Cobrar por aproximação usando o celular/tablet como maquininha (InfiniteTap)"
               >
-                <Emoji3D e="📲" /> Cobrar com InfiniteTap
+                Cobrar com InfiniteTap
               </Button>
             )}
             <Button
@@ -248,7 +247,7 @@ export function PdvScreen() {
           title="Ir para o carrinho"
         >
           <span>
-            <Emoji3D e="🛒" /> {itemCount} {itemCount === 1 ? "item" : "itens"}
+            {itemCount} {itemCount === 1 ? "item" : "itens"}
           </span>
           <span>{money(totalCents)}</span>
           <span>Ver carrinho ▲</span>
