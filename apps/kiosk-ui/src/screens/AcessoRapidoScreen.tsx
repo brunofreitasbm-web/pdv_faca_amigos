@@ -569,8 +569,7 @@ export function AcessoRapidoScreen({ unitId }: { unitId: string }) {
               <Card
                 style={{
                   padding: "16px",
-                  background: "linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%)",
-                  border: "1.5px solid #c084fc",
+                  border: "1px solid var(--border-subtle)",
                   display: "flex",
                   flexDirection: "column",
                   gap: "12px",

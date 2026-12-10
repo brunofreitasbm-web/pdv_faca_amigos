@@ -126,8 +126,8 @@ export function CombosOciososSection({
       aria-label="Precificação e Combos para Horários Ociosos"
       style={{
         marginTop: "20px",
-        background: "linear-gradient(135deg, rgba(254, 243, 199, 0.4) 0%, rgba(238, 242, 255, 0.6) 100%)",
-        border: "1.5px solid rgba(245, 158, 11, 0.3)",
+        background: "var(--surface-card)",
+        border: "1px solid var(--border-subtle)",
         borderRadius: "16px",
         padding: "16px 20px",
         display: "flex",
@@ -141,7 +141,7 @@ export function CombosOciososSection({
             <Badge
               variant="vip"
               style={{
-                background: "linear-gradient(135deg, var(--color-amber) 0%, var(--color-primary) 100%)",
+                background: "var(--color-amber-text)",
                 color: "var(--surface-card)",
                 fontWeight: "bold",
                 fontSize: "11px",

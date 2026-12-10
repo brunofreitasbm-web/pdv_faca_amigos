@@ -357,8 +357,8 @@ export function MobileGerencialHome({
         style={{
           borderRadius: 20,
           padding: "14px 16px",
-          background: "linear-gradient(135deg, rgba(46, 207, 181, 0.08) 0%, rgba(240, 25, 107, 0.06) 100%)",
-          border: "1.5px solid rgba(46, 207, 181, 0.25)",
+          background: "var(--surface-card)",
+          border: "1px solid var(--border-subtle)",
           marginTop: 14,
         }}
       >

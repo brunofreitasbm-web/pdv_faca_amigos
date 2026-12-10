@@ -17,7 +17,6 @@ import { PassagemTurnoGate } from "../components/PassagemTurnoGate.js";
 import { normalizeHandover, validateHandover } from "../lib/passagemTurno.js";
 import type { HandoverDraft } from "../lib/passagemTurno.js";
 import { extensionForMime } from "../lib/imageCompression.js";
-import { Emoji3D, renderEmoji } from "../components/Emoji3D.js";
 
 const METHODS = ["DINHEIRO", "PIX", "CREDITO", "DEBITO"] as const;
 
@@ -617,11 +616,10 @@ export function CaixaScreen() {
             maxHeight: "calc(100dvh - 48px)",
             overflowY: "auto",
             padding: "24px",
-            borderRadius: "16px",
             background: "var(--surface-card)",
           }}
         >
-          <h2 style={{ marginTop: 0, fontSize: "20px" }}><Emoji3D e="✉️" /> Registrar Envelope (Sangria)</h2>
+          <h2 style={{ marginTop: 0, fontSize: "20px" }}>Registrar Envelope (Sangria)</h2>
           <HelpText style={{ marginBottom: "16px" }}>
             {envelopeFromClosing
               ? "Valor do envelope e fundo de caixa vêm da conferência do fechamento (contado − fundo do próximo dia). Confira o dinheiro separado, fotografe o envelope e confirme."
@@ -654,7 +652,7 @@ export function CaixaScreen() {
             />
             <PhotoCapture
               label="Foto do Envelope (obrigatória)"
-              buttonLabel="📷 Tirar foto do envelope"
+              buttonLabel="Tirar foto do envelope"
               previewAlt="Foto capturada do envelope"
               showEnvelopeGrid={true}
               onChange={(blob) =>
@@ -688,7 +686,7 @@ export function CaixaScreen() {
                 }
                 onClick={handleSaveEnvelope}
               >
-                {pendingMovementKey ? "Aguardando conexão..." : renderEmoji("💾 Confirmar Registro")}
+                {pendingMovementKey ? "Aguardando conexão..." : "Confirmar registro"}
               </Button>
             </div>
           </div>
@@ -708,27 +706,10 @@ export function CaixaScreen() {
   if (closeResult) {
     return (
       <div style={{ maxWidth: "540px", margin: "40px auto", padding: "0 16px" }}>
-        <Card style={{ padding: "24px", borderRadius: "18px", boxShadow: "0 10px 30px rgba(0,0,0,0.1)" }}>
-          <div style={{ textAlign: "center", marginBottom: "20px" }}>
-            <div
-              style={{
-                width: "60px",
-                height: "60px",
-                margin: "0 auto 12px",
-                borderRadius: "50%",
-                background: "linear-gradient(135deg, #3b82f6, #1d4ed8)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "28px",
-                color: "#fff",
-                boxShadow: "0 8px 18px rgba(59, 130, 246, 0.3)",
-              }}
-            >
-              <Emoji3D e="🏁" />
-            </div>
+        <Card style={{ padding: "24px" }}>
+          <div style={{ marginBottom: "20px" }}>
             <h1 style={{ fontFamily: "var(--font-display)", fontSize: "22px", margin: "0 0 6px 0", color: "var(--text-primary)" }}>
-              Turno Fechado com Sucesso!
+              Turno fechado
             </h1>
             <p style={{ margin: 0, fontSize: "14px", color: "var(--text-secondary)" }}>
               Resumo de conferência de caixa · {new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
@@ -776,7 +757,7 @@ export function CaixaScreen() {
 
           {closeResult.countedCashCents !== null && (
             <div style={{ background: "var(--surface-sunken)", borderRadius: "12px", padding: "12px 14px", marginBottom: "20px", display: "flex", flexDirection: "column", gap: "6px" }}>
-              <strong style={{ fontSize: "14px" }}><Emoji3D e="💵" /> Conferência da gaveta</strong>
+              <strong style={{ fontSize: "14px" }}>Conferência da gaveta</strong>
               <SummaryRow label="Dinheiro contado na gaveta" value={money(closeResult.countedCashCents)} />
               <SummaryRow label="Esperado pelo sistema" value={money(closeResult.drawerExpectedCents ?? 0)} />
               <SummaryRow
@@ -796,9 +777,9 @@ export function CaixaScreen() {
             variant="primary"
             size="lg"
             onClick={() => { setCloseResult(null); setClosing(false); setCloseJustifications({}); setCountedCash(""); setNextDayFloat(""); setClosingEnvelopeLocked(false); refresh(); }}
-            style={{ width: "100%", borderRadius: "10px" }}
+            fullWidth
           >
-            ✓ Entendido, Concluir Fechamento
+            Concluir fechamento
           </Button>
         </Card>
       </div>
@@ -894,7 +875,7 @@ export function CaixaScreen() {
         </table>
         </div>
         <Card style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "10px" }}>
-          <h2 style={{ margin: 0, fontSize: "18px" }}><Emoji3D e="💵" /> Conferência do dinheiro na gaveta</h2>
+          <h2 style={{ margin: 0, fontSize: "18px" }}>Conferência do dinheiro na gaveta</h2>
           <HelpText>
             Conte <strong>todo</strong> o dinheiro em espécie da gaveta (fundo + vendas) antes de separar o envelope. Depois
             informe quanto fica na gaveta para amanhã: o valor do envelope é calculado (contado − fundo) e precisa ser
@@ -929,7 +910,7 @@ export function CaixaScreen() {
             }
           />
           {closingEnvelopeLocked && (
-            <HelpText><Emoji3D e="🔒" /> Valores travados: o envelope já foi registrado com base neles.</HelpText>
+            <HelpText>Valores travados: o envelope já foi registrado com base neles.</HelpText>
           )}
           <SummaryRow label="Valor para o envelope (contado − fundo)" value={money(cm.envelopeCents)} strong />
           {cm.countedValid && (
@@ -954,11 +935,11 @@ export function CaixaScreen() {
           )}
           {cm.envelopeCents > 0 && (
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              <p style={{ margin: 0, fontWeight: "bold", color: cm.envelopeRegistered ? "var(--color-teal-text)" : "var(--color-amber)" }}>
+              <p style={{ margin: 0, fontWeight: "bold", color: cm.envelopeRegistered ? "var(--color-teal-text)" : "var(--color-amber-text)" }}>
                 {cm.envelopeRegistered
                   ? `✓ Envelope de ${money(cm.envelopeCents)} registrado neste turno`
                   : pendingMovementKey
-                    ? renderEmoji("⏳ Envelope salvo sem conexão — aguardando a rede para confirmar")
+                    ? "Envelope salvo sem conexão — aguardando a rede para confirmar"
                     : `⚠ Registre o envelope de ${money(cm.envelopeCents)} (com foto) antes de confirmar o fechamento`}
               </p>
               {!cm.envelopeRegistered && !pendingMovementKey && (
@@ -968,7 +949,7 @@ export function CaixaScreen() {
                     onClick={() => void openEnvelopeModal({ envelopeCents: cm.envelopeCents, fundoCents: cm.nextDayFloatCents })}
                     disabled={busy || !!pendingCloseKey}
                   >
-                    <Emoji3D e="✉️" /> Registrar Envelope de {money(cm.envelopeCents)}
+                    Registrar Envelope de {money(cm.envelopeCents)}
                   </Button>
                 </IfCan>
               )}
@@ -983,8 +964,8 @@ export function CaixaScreen() {
         />
         {error && <p style={{ color: "var(--color-error-text)" }}>{error}</p>}
         {pendingCloseKey && (
-          <p style={{ color: "var(--color-amber)" }}>
-            <Emoji3D e="⏳" /> Sem conexão no momento da confirmação — o fechamento foi salvo e será concluído automaticamente assim
+          <p style={{ color: "var(--color-amber-text)" }}>
+            Sem conexão no momento da confirmação — o fechamento foi salvo e será concluído automaticamente assim
             que a rede voltar. Não feche o turno de novo nem saia desta tela.
           </p>
         )}
@@ -1015,7 +996,7 @@ export function CaixaScreen() {
         </div>
         <IfCan capability="caixa.open_close">
           <Button variant="secondary" onClick={() => void openEnvelopeModal()}>
-            <Emoji3D e="✉️" /> Registrar Envelope
+            Registrar Envelope
           </Button>
         </IfCan>
       </div>
@@ -1026,7 +1007,7 @@ export function CaixaScreen() {
           role="alert"
           style={{ fontSize: "13px", color: "var(--color-error-text)", background: "rgba(232,48,48,0.08)", border: "1px solid var(--color-error)", borderRadius: "10px", padding: "8px 12px" }}
         >
-          ⚠️ Não foi possível atualizar o caixa agora — os valores abaixo podem estar desatualizados.
+          Não foi possível atualizar o caixa agora — os valores abaixo podem estar desatualizados.
         </div>
       )}
 
@@ -1035,7 +1016,7 @@ export function CaixaScreen() {
           role="alert"
           style={{ fontSize: "13px", color: "var(--color-error-text)", background: "rgba(232,48,48,0.08)", border: "1px solid var(--color-error)", borderRadius: "10px", padding: "8px 12px" }}
         >
-          ⚠️ Abertura com divergência no fundo de caixa: contado {money(shift.opening_cash_cents)} vs previsto pelo último
+          Abertura com divergência no fundo de caixa: contado {money(shift.opening_cash_cents)} vs previsto pelo último
           fechamento {money(shift.expected_opening_cash_cents ?? 0)} ({fmtBreak(shift.opening_divergence_cents, "falta")}). O
           proprietário foi avisado.
         </div>
@@ -1082,7 +1063,7 @@ export function CaixaScreen() {
                           {s.guardianName && <span style={{ display: "block", fontSize: "12px", color: "var(--text-muted)" }}>Resp: {s.guardianName}</span>}
                         </>
                       ) : (
-                        <span title={s.productsSummary ?? undefined}><Emoji3D e="🛒" /> {s.productsSummary}</span>
+                        <span title={s.productsSummary ?? undefined}>{s.productsSummary}</span>
                       )}
                     </td>
                     <td style={{ padding: "6px 8px" }}>{s.method}</td>
@@ -1100,7 +1081,7 @@ export function CaixaScreen() {
                         if (isRetrying || ["PENDENTE", "ASSINADO", "TRANSMITIDO"].includes(doc.status)) {
                           return (
                             <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "500" }}>
-                              <Emoji3D e="⏳" /> Emitindo…
+                              Emitindo…
                             </span>
                           );
                         }
@@ -1108,11 +1089,11 @@ export function CaixaScreen() {
                         if (doc.status === "AUTORIZADO") {
                           return (
                             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
-                              <span style={{ fontSize: "11px", color: "var(--success-color, #10b981)", fontWeight: "bold" }}>
-                                ✅ NFC-e nº {doc.numero ?? "—"}
+                              <span style={{ fontSize: "11px", color: "var(--color-success-text)", fontWeight: "bold" }}>
+                                NFC-e nº {doc.numero ?? "—"}
                               </span>
                               <Button variant="ghost" size="sm" onClick={() => openNfceForSale(s)} title="Ver / Imprimir Cupom Fiscal NFC-e">
-                                <Emoji3D e="📄" /> Ver cupom
+                                Ver cupom
                               </Button>
                             </div>
                           );
@@ -1121,13 +1102,13 @@ export function CaixaScreen() {
                         if (doc.status === "BLOQUEADO" || doc.status === "REJEITADO") {
                           return (
                             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
-                              <span style={{ fontSize: "11px", color: "var(--error-color, #ef4444)", fontWeight: "bold" }}>
-                                ❌ {doc.status}
+                              <span style={{ fontSize: "11px", color: "var(--color-error-text)", fontWeight: "bold" }}>
+                                {doc.status}
                               </span>
                               <div style={{ display: "flex", gap: "4px", flexWrap: "wrap", justifyContent: "center" }}>
                                 <IfCan capability="nfce.retry">
                                   <Button variant="ghost" size="sm" onClick={() => handleRetryNfce(s, doc)} title="Reenviar a NFC-e para a SEFAZ-PA">
-                                    <Emoji3D e="🔄" /> Tentar Novamente
+                                    Tentar Novamente
                                   </Button>
                                 </IfCan>
                                 <Button
@@ -1148,7 +1129,7 @@ export function CaixaScreen() {
                           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
                             <span style={{ fontSize: "11px", color: "var(--text-muted)", fontWeight: "bold" }}>{doc.status}</span>
                             <Button variant="ghost" size="sm" onClick={() => openNfceForSale(s)} title="Ver detalhes da NFC-e">
-                              <Emoji3D e="📄" /> Ver cupom
+                              Ver cupom
                             </Button>
                           </div>
                         );
@@ -1160,7 +1141,7 @@ export function CaixaScreen() {
                         if (isLoading) {
                           return (
                             <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "500" }}>
-                              <Emoji3D e="⏳" /> Emitindo...
+                              Emitindo...
                             </span>
                           );
                         }
@@ -1169,8 +1150,8 @@ export function CaixaScreen() {
                           const wasSent = !!doc.guardian_whatsapp_sent_at_ms;
                           return (
                             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
-                              <span style={{ fontSize: "11px", color: "var(--success-color, #10b981)", fontWeight: "bold" }}>
-                                ✅ NFS-e nº {doc.nfse_numero ?? doc.numero ?? "—"}
+                              <span style={{ fontSize: "11px", color: "var(--color-success-text)", fontWeight: "bold" }}>
+                                NFS-e nº {doc.nfse_numero ?? doc.numero ?? "—"}
                               </span>
                               <Button
                                 variant={wasSent ? "ghost" : "primary"}
@@ -1178,7 +1159,7 @@ export function CaixaScreen() {
                                 onClick={() => handleSendNfseWhatsapp(s, doc)}
                                 title="Enviar NFS-e por WhatsApp ao responsável"
                               >
-                                <Emoji3D e="📱" /> {wasSent ? "Reenviar Whats" : "Enviar Whats"}
+                                {wasSent ? "Reenviar Whats" : "Enviar Whats"}
                               </Button>
                             </div>
                           );
@@ -1199,13 +1180,13 @@ export function CaixaScreen() {
                                   cursor: "pointer",
                                   padding: 0,
                                   fontSize: "11px",
-                                  color: "var(--error-color, #ef4444)",
+                                  color: "var(--color-error-text)",
                                   fontWeight: "bold",
                                   textDecoration: "underline",
                                 }}
                                 title="Clique para ver o motivo detalhado do erro"
                               >
-                                ❌ {doc.status} (Motivo)
+                                {doc.status} (Motivo)
                               </button>
                               <div style={{ display: "flex", gap: "4px", flexWrap: "wrap", justifyContent: "center" }}>
                                 <Button
@@ -1214,7 +1195,7 @@ export function CaixaScreen() {
                                   onClick={() => setSelectedSaleForNfce({ sale: s, doc })}
                                   title="Ver Comprovante Auxiliar de Venda, gerar PDF ou enviar por WhatsApp"
                                 >
-                                  <Emoji3D e="📄" /> Comprovante
+                                  Comprovante
                                 </Button>
                                 <Button
                                   variant="ghost"
@@ -1222,7 +1203,7 @@ export function CaixaScreen() {
                                   onClick={() => handleEmitNfse(s)}
                                   title="Tentar emitir novamente"
                                 >
-                                  <Emoji3D e="🔄" /> Reenviar
+                                  Reenviar
                                 </Button>
                               </div>
                             </div>
@@ -1236,7 +1217,7 @@ export function CaixaScreen() {
                             onClick={() => handleEmitNfse(s)}
                             title="Emitir Nota Fiscal de Serviço (NFS-e) sob demanda"
                           >
-                            <Emoji3D e="🧾" /> Emitir NFS-e
+                            Emitir NFS-e
                           </Button>
                         );
                       })()}
@@ -1281,7 +1262,7 @@ export function CaixaScreen() {
                 disabled={!customWhatsappPhone.trim()}
                 onClick={() => handleSendNfseWhatsapp(whatsappPhoneModal.sale, whatsappPhoneModal.doc, customWhatsappPhone)}
               >
-                <Emoji3D e="📱" /> Abrir WhatsApp
+                Abrir WhatsApp
               </Button>
             </div>
           </div>
@@ -1293,12 +1274,12 @@ export function CaixaScreen() {
         const docLabel = isNfse ? "NFS-e" : "NFC-e";
         return (
         <Modal
-          title={`❌ Detalhes da Falha na ${docLabel} ${fiscalErrorModal.sale.orderCode ? `(#${fiscalErrorModal.sale.orderCode})` : ""}`}
+          title={`Falha na ${docLabel} ${fiscalErrorModal.sale.orderCode ? `(#${fiscalErrorModal.sale.orderCode})` : ""}`}
           onClose={() => setFiscalErrorModal(null)}
           maxWidth="520px"
         >
           <div style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "14px" }}>
-            <div style={{ background: "#FEE2E2", color: "#991B1B", padding: "12px 14px", borderRadius: "10px", fontSize: "13px" }}>
+            <div style={{ background: "var(--status-excedente-soft)", color: "var(--status-excedente-text)", padding: "12px 14px", borderRadius: "10px", fontSize: "13px" }}>
               <strong>Motivo do bloqueio / rejeição{fiscalErrorModal.doc.reject_code ? ` (código ${fiscalErrorModal.doc.reject_code})` : ""}:</strong>
               <p style={{ margin: "4px 0 0 0", fontWeight: 500, lineHeight: "1.4" }}>
                 {fiscalErrorModal.doc.last_error ?? fiscalErrorModal.doc.reject_message ?? "Documento fiscal bloqueado sem motivo especificado."}
@@ -1315,13 +1296,13 @@ export function CaixaScreen() {
             {isNfse && (
               <div style={{ background: "var(--surface-sunken)", padding: "12px 14px", borderRadius: "10px", fontSize: "13px" }}>
                 <div><strong>Responsável:</strong> {fiscalErrorModal.sale.guardianName ?? "Não especificado"}</div>
-                <div><strong>CPF Atual no Cadastro:</strong> {fiscalErrorModal.sale.guardianCpf ? formatCpf(fiscalErrorModal.sale.guardianCpf) : "⚠️ Sem CPF cadastrado"}</div>
+                <div><strong>CPF Atual no Cadastro:</strong> {fiscalErrorModal.sale.guardianCpf ? formatCpf(fiscalErrorModal.sale.guardianCpf) : "Sem CPF cadastrado"}</div>
               </div>
             )}
 
             {isNfse && fiscalErrorModal.sale.guardianId && (
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", background: "var(--surface-card)", border: "1px solid var(--border-subtle)", padding: "14px", borderRadius: "12px" }}>
-                <strong style={{ fontSize: "13px" }}><Emoji3D e="✏️" /> Cadastrar/Atualizar CPF do Responsável:</strong>
+                <strong style={{ fontSize: "13px" }}>Cadastrar/Atualizar CPF do Responsável:</strong>
                 <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>
                   Digite o CPF correto abaixo para atualizar o cadastro e tentar a emissão novamente:
                 </span>
@@ -1354,7 +1335,7 @@ export function CaixaScreen() {
                       }
                     }}
                   >
-                    <Emoji3D e="💾" /> Salvar CPF e Reemitir
+                    Salvar CPF e Reemitir
                   </Button>
                 </div>
                 {cpfInputModal.length === 14 && !isValidCpf(cpfInputModal) && (
@@ -1377,7 +1358,7 @@ export function CaixaScreen() {
                   }}
                   title="Abrir Comprovante Auxiliar de Venda para gerar PDF ou enviar por WhatsApp"
                 >
-                  <Emoji3D e="📄" /> Ver Comprovante / PDF / WhatsApp
+                  Ver Comprovante / PDF / WhatsApp
                 </Button>
                 {isNfse ? (
                   <Button
@@ -1388,7 +1369,7 @@ export function CaixaScreen() {
                       handleEmitNfse(sale);
                     }}
                   >
-                    <Emoji3D e="🔄" /> Tentar Emissão Novamente
+                    Tentar Emissão Novamente
                   </Button>
                 ) : (
                   <IfCan capability="nfce.retry">
@@ -1400,7 +1381,7 @@ export function CaixaScreen() {
                         handleRetryNfce(sale, doc);
                       }}
                     >
-                      <Emoji3D e="🔄" /> Tentar Novamente
+                      Tentar Novamente
                     </Button>
                   </IfCan>
                 )}
@@ -1492,36 +1473,20 @@ export function CaixaScreen() {
 
       {shiftOpenSuccessModal && (
         <Modal onClose={() => setShiftOpenSuccessModal(null)} ariaLabel="Confirmação de Abertura de Turno" maxWidth="460px">
-          <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: "14px", padding: "10px 4px" }}>
-            <div
-              style={{
-                width: "64px",
-                height: "64px",
-                borderRadius: "50%",
-                background: "linear-gradient(135deg, #10b981, #059669)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "32px",
-                color: "#fff",
-                boxShadow: "0 8px 20px rgba(16, 185, 129, 0.35)",
-              }}
-            >
-              <Emoji3D e="🟢" />
-            </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "10px 4px" }}>
 
-            <h2 style={{ margin: 0, fontSize: "22px", fontFamily: "var(--font-display)", color: "#10b981" }}>
-              Turno Aberto com Sucesso!
+            <h2 style={{ margin: 0, fontSize: "22px", fontFamily: "var(--font-display)" }}>
+              Turno aberto
             </h2>
 
-            <div style={{ background: "var(--surface-sunken)", width: "100%", padding: "16px", borderRadius: "14px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            <div style={{ background: "var(--surface-sunken)", width: "100%", padding: "16px", borderRadius: "var(--radius-md)", display: "flex", flexDirection: "column", gap: "8px" }}>
               <div style={{ fontSize: "14px", color: "var(--text-muted)" }}>
                 Unidade: <strong>{shiftOpenSuccessModal.unitName}</strong>
               </div>
               <div style={{ fontSize: "15px", fontWeight: "bold" }}>
                 Operador: {shiftOpenSuccessModal.employeeName}
               </div>
-              <div style={{ fontSize: "18px", color: "var(--color-teal-text)", fontWeight: "bold", background: "rgba(16, 185, 129, 0.12)", padding: "8px", borderRadius: "8px" }}>
+              <div style={{ fontSize: "18px", fontWeight: "bold", fontVariantNumeric: "tabular-nums" }}>
                 Fundo de Caixa contado: {money(shiftOpenSuccessModal.openingCashCents)}
               </div>
               {shiftOpenSuccessModal.expectedOpeningCashCents === null ? (
@@ -1549,17 +1514,13 @@ export function CaixaScreen() {
               </div>
             </div>
 
-            <div style={{ fontSize: "14px", color: "var(--text-secondary)", fontWeight: "500", fontStyle: "italic" }}>
-              <Emoji3D e="🚀" /> Desejamos um ótimo dia e excelentes vendas para toda a equipe!
-            </div>
-
             <Button
               variant="primary"
               size="lg"
               onClick={() => setShiftOpenSuccessModal(null)}
-              style={{ width: "100%", marginTop: "6px", borderRadius: "10px", background: "linear-gradient(135deg, #10b981, #059669)" }}
+              fullWidth
             >
-              Iniciar Operações
+              Começar a operar
             </Button>
           </div>
         </Modal>

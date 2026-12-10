@@ -28,7 +28,6 @@ const STATUS_LABEL: Record<FiscalDoc["status"], string> = {
 };
 
 import { Api } from "../api/client.js";
-import { Emoji3D } from "./Emoji3D.js";
 
 /**
  * Cupom NFC-e de uma venda do PDV.
@@ -327,7 +326,7 @@ export function NfceModal({ doc, unitName, orderCode, items = [], payments = [],
           </span>
           {isAutorizado && <Tag color="var(--color-teal, #2ECFB5)">✅ Autorizado SEFAZ-PA</Tag>}
           {isContingencia && <Tag color="var(--color-amber, #F59E0B)">⚠️ Contingência Offline</Tag>}
-          {isPendente && <Tag color="var(--color-info, #3B82F6)"><Emoji3D e="⏳" /> Processando Nota Fiscal</Tag>}
+          {isPendente && <Tag color="var(--text-secondary)">Processando Nota Fiscal</Tag>}
           {isErro && <Tag color="var(--color-error-text, #EF4444)">❌ Erro na Emissão</Tag>}
         </div>
       }
@@ -338,31 +337,31 @@ export function NfceModal({ doc, unitName, orderCode, items = [], payments = [],
     >
       {isPendente && (
         <div style={{ background: "#E0F2FE", color: "#0369A1", padding: "10px 14px", borderRadius: "8px", fontSize: "13px" }}>
-          <Emoji3D e="⏳" /> A venda foi registrada com sucesso! A nota fiscal está na fila de transmissão da SEFAZ e será autorizada em segundo plano.
+          A venda foi registrada com sucesso! A nota fiscal está na fila de transmissão da SEFAZ e será autorizada em segundo plano.
         </div>
       )}
 
       {isContingencia && (
-        <div style={{ background: "#FEF3C7", color: "#92400E", padding: "10px 14px", borderRadius: "8px", fontSize: "13px" }}>
+        <div style={{ background: "var(--status-amarelo-soft)", color: "var(--status-amarelo-text)", padding: "10px 14px", borderRadius: "8px", fontSize: "13px" }}>
           ⚠️ Nota fiscal gerada em <strong>Contingência Offline</strong>. A transmissão final à SEFAZ ocorrerá automaticamente.
         </div>
       )}
 
       {isErro && (
-        <div style={{ background: "#FEE2E2", color: "#991B1B", padding: "10px 14px", borderRadius: "8px", fontSize: "13px", display: "flex", flexDirection: "column", gap: "8px" }}>
+        <div style={{ background: "var(--status-excedente-soft)", color: "var(--status-excedente-text)", padding: "10px 14px", borderRadius: "8px", fontSize: "13px", display: "flex", flexDirection: "column", gap: "8px" }}>
           <div>
             ❌ <strong>Falha no processamento fiscal{doc?.reject_code ? ` (código ${doc.reject_code})` : ""}:</strong>{" "}
             {errorText ?? "Verifique os dados fiscais da unidade ou tente o reenvio automático."}
           </div>
           <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
             <Button variant="secondary" size="sm" onClick={handleOpenPdf} title="Baixar ou visualizar Comprovante Auxiliar de Venda em PDF">
-              <Emoji3D e="📄" /> Baixar / Ver PDF
+              Baixar / Ver PDF
             </Button>
             <Button variant="secondary" size="sm" onClick={handleWhatsAppSend} title="Enviar Comprovante Auxiliar de Venda por WhatsApp">
-              <Emoji3D e="📱" /> Enviar WhatsApp
+              Enviar WhatsApp
             </Button>
             <Button variant="primary" size="sm" onClick={handleRetryNfce} loading={retryBusy}>
-              <Emoji3D e="🔄" /> Tentar Novamente na SEFAZ
+              Tentar Novamente na SEFAZ
             </Button>
           </div>
         </div>
@@ -424,10 +423,10 @@ export function NfceModal({ doc, unitName, orderCode, items = [], payments = [],
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
         <div style={{ display: "flex", gap: "8px" }}>
           <Button variant="secondary" onClick={handleWhatsAppSend} title="Enviar resumo do comprovante por WhatsApp para o cliente">
-            <Emoji3D e="📱" /> Enviar WhatsApp
+            Enviar WhatsApp
           </Button>
           <Button variant="secondary" onClick={handleOpenPdf} title="Abrir em nova aba para salvar em PDF ou imprimir em folha A4">
-            <Emoji3D e="📄" /> Baixar / Ver PDF
+            Baixar / Ver PDF
           </Button>
         </div>
         <div style={{ display: "flex", gap: "8px" }}>
@@ -435,7 +434,7 @@ export function NfceModal({ doc, unitName, orderCode, items = [], payments = [],
             Fechar
           </Button>
           <Button variant="primary" onClick={handlePrint} title="Imprimir comprovante térmico (80mm)">
-            <Emoji3D e="🖨️" /> Imprimir
+            Imprimir
           </Button>
         </div>
       </div>

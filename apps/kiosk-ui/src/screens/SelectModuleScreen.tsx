@@ -157,10 +157,8 @@ export function SelectModuleScreen() {
                 alignItems: "center",
                 padding: "10px 14px",
                 borderRadius: "16px",
-                background: "linear-gradient(135deg, #FFFFFF 0%, rgba(46, 207, 181, 0.07) 100%)",
-                border: "1.5px solid rgba(46, 207, 181, 0.35)",
-                borderLeft: "5px solid var(--color-primary, #F0196B)",
-                boxShadow: "0 2px 8px rgba(46, 207, 181, 0.08)",
+                background: "var(--surface-card)",
+                border: "1px solid var(--border-subtle)",
                 cursor: "pointer",
                 gap: "10px",
                 minHeight: "56px",
@@ -238,7 +236,7 @@ export function SelectModuleScreen() {
     <div
       style={{
         minHeight: "calc(100vh - 60px)",
-        background: "linear-gradient(135deg, var(--surface-page, #F8FAFC) 0%, rgba(46, 207, 181, 0.08) 100%)",
+        background: "var(--surface-page)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
