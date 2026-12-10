@@ -12,6 +12,8 @@ import {
   sealEnvelope,
   friendlyErrorMessage,
   isTransientStatus,
+  isValidGuardianSignatureDataUrl,
+  MAX_GUARDIAN_SIGNATURE_CHARS,
   resolveUnit,
   sealedPlaintext,
   sectorLabel,
@@ -181,5 +183,16 @@ describe("identidade livre do tablet do avaliador", () => {
   it("a lista de especialidades do tablet é igual à do kiosk-ui", async () => {
     const ui = await import("../../../apps/kiosk-ui/src/lib/playgroundEval.ts");
     expect([...ui.FREE_AUTHOR_SPECIALTIES]).toEqual([...FREE_AUTHOR_SPECIALTIES]);
+  });
+});
+
+describe("assinatura manuscrita do responsável na chegada", () => {
+  it("aceita PNG base64 válido e recusa formatos inválidos ou grandes demais", () => {
+    expect(isValidGuardianSignatureDataUrl("data:image/png;base64,iVBORw0KGgo=")).toBe(true);
+    expect(isValidGuardianSignatureDataUrl("data:image/jpeg;base64,abc123")).toBe(false);
+    expect(isValidGuardianSignatureDataUrl("data:image/png;base64,")).toBe(false);
+    expect(isValidGuardianSignatureDataUrl("data:image/png;base64,invalido!@#")).toBe(false);
+    expect(isValidGuardianSignatureDataUrl("data:image/png;base64," + "A".repeat(MAX_GUARDIAN_SIGNATURE_CHARS))).toBe(false);
+    expect(isValidGuardianSignatureDataUrl(null)).toBe(false);
   });
 });

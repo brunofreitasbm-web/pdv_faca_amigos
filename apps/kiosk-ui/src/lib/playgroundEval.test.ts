@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  STATUS_LABEL,
   badgeBlinks,
   badgeCount,
   badgeTotal,
@@ -196,5 +197,11 @@ describe("trava das marcações", () => {
     const broken = { getItem: () => { throw new Error("x"); }, setItem: () => { throw new Error("x"); } };
     expect(() => saveCommitted("v1", ["a"], broken)).not.toThrow();
     expect(loadCommitted("v1", broken).size).toBe(0);
+  });
+});
+
+describe("rótulos de status", () => {
+  it("exibe Avaliação Atrasada para visitas atrasadas", () => {
+    expect(STATUS_LABEL.atrasada).toBe("Avaliação Atrasada");
   });
 });

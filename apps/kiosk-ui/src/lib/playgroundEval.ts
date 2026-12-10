@@ -80,7 +80,7 @@ export const STATUS_LABEL: Record<VisitStatus, string> = {
   no_playground: "No playground",
   confirmar_saida: "Confirmar saída",
   avaliar_agora: "Avaliar agora",
-  atrasada: "Atrasada",
+  atrasada: "Avaliação Atrasada",
   registrada_no_prazo: "Registrada",
   registrada_com_atraso: "Registrada",
   nao_feita: "Não feita",
